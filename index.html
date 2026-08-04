@@ -1969,28 +1969,6 @@ ul,ol{
 /* =================================================================
    PHASE 2 — GALLERY
    ================================================================= */
-.gallery-shell{
-  position:relative;
-  padding:clamp(20px,3vw,36px);
-  border:1px solid rgba(255,255,255,.09);
-  background:
-    linear-gradient(135deg,rgba(255,255,255,.055),rgba(255,255,255,.012)),
-    rgba(9,8,11,.68);
-  box-shadow:0 32px 100px rgba(0,0,0,.38);
-  overflow:hidden;
-}
-.gallery-shell::before{
-  content:"";
-  position:absolute;
-  inset:-1px;
-  pointer-events:none;
-  background:linear-gradient(120deg,rgba(var(--accent-rgb),.2),transparent 26%,transparent 70%,rgba(var(--gold-rgb),.1));
-  mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
-  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
-  mask-composite:exclude;
-  -webkit-mask-composite:xor;
-  padding:1px;
-}
 .gallery-toolbar{
   display:flex;
   align-items:center;
@@ -2494,7 +2472,6 @@ ul,ol{
   .floating-controls{right:12px;bottom:12px}
 }
 @media(max-width:520px){
-  .gallery-shell{padding:14px}
   .gallery-grid{display:block}
   .gallery-item,.gallery-item.wide,.gallery-item.hero,.gallery-item.tall,.gallery-item.small{
     min-height:340px;
