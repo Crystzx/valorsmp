@@ -1428,69 +1428,6 @@ ul,ol{
 }
 
 /* ================================================================
-   TIMELINE
-   ================================================================ */
-.timeline{
-  position:relative;
-  display:grid;
-}
-.timeline::before{
-  position:absolute;
-  left:28px;
-  top:14px;
-  bottom:14px;
-  width:1px;
-  content:"";
-  background:linear-gradient(var(--accent),rgba(255,255,255,.07));
-}
-.timeline-item{
-  position:relative;
-  display:grid;
-  grid-template-columns:58px 155px 1fr;
-  gap:22px;
-  padding:22px 0;
-}
-.timeline-node{
-  position:relative;
-  z-index:2;
-  width:16px;
-  height:16px;
-  margin:8px 0 0 20px;
-  border:3px solid #0e0c0f;
-  border-radius:50%;
-  background:var(--accent);
-  box-shadow:0 0 0 1px rgba(var(--accent-rgb),.65),0 0 18px rgba(var(--accent-rgb),.45);
-}
-.timeline-date{
-  padding-top:4px;
-  color:var(--gold);
-  font-family:var(--mono);
-  font-size:10px;
-  font-weight:700;
-  letter-spacing:.08em;
-  text-transform:uppercase;
-}
-.timeline-copy{
-  padding-bottom:26px;
-  border-bottom:1px solid rgba(255,255,255,.07);
-}
-.timeline-item:last-child .timeline-copy{
-  border-bottom:0;
-}
-.timeline-copy h3{
-  margin:0 0 8px;
-  font-size:16px;
-  text-transform:uppercase;
-}
-.timeline-copy p{
-  max-width:760px;
-  margin:0;
-  color:var(--soft);
-  font-size:12px;
-  line-height:1.75;
-}
-
-/* ================================================================
    FAQ + CREDITS + FOOTER
    ================================================================ */
 .faq-layout{
@@ -1885,9 +1822,6 @@ ul,ol{
   .member{min-height:380px}
   .video-list{grid-template-columns:1fr}
   .video-feature{min-height:400px}
-  .timeline-item{grid-template-columns:48px 1fr;gap:14px}
-  .timeline-date,.timeline-copy{grid-column:2}
-  .timeline-date{padding-top:0}
   .credits-grid{grid-template-columns:1fr}
   .footer-inner{align-items:flex-start;flex-direction:column}
   .copyright{text-align:left}
@@ -2720,24 +2654,6 @@ ul,ol{
   </section>
 
   <!-- ==============================================================
-       TIMELINE
-       ============================================================== -->
-  <section class="section dark" id="timeline" data-section>
-    <div class="inner">
-      <div class="heading-row reveal">
-        <div>
-          <div class="eyebrow" id="timelineEyebrow">The season so far</div>
-          <h2 class="section-title" id="timelineTitle">A story in motion</h2>
-        </div>
-        <p class="section-copy" id="timelineDescription"></p>
-      </div>
-      <div class="timeline" id="timelineList"></div>
-    </div>
-  </section>
-
-
-
-  <!-- ==============================================================
        PHASE 2 — CINEMATIC GALLERY
        ============================================================== -->
   <section class="section raised" id="gallery" data-section>
@@ -2943,7 +2859,6 @@ const CONFIG={
     {label:"Home",target:"home",icon:"home"},
     {label:"Roster",target:"roster",icon:"users"},
     {label:"Watch",target:"watch",icon:"play"},
-    {label:"Timeline",target:"timeline",icon:"timeline"},
     {label:"Gallery",target:"gallery",icon:"gallery"},
     {divider:true},
     {label:"FAQ",target:"faq",icon:"help"},
@@ -3037,19 +2952,7 @@ const CONFIG={
       {title:"I gambled everything and won",category:"Lucky",views:"734K views",duration:"14:55",image:"",artStyle:"gamble",youtubeId:""}
     ]
   },
-  timeline:{
-    eyebrow:"The season so far",
-    title:"A story in motion",
-    description:"Use this timeline for major events, applications, release dates, lore moments, tournaments, or anything else that matters to your community.",
-    events:[
-      {date:"Week 01",title:"The gates open",text:"Twenty-four creators enter a brand-new world with one shared rule: wealth can purchase almost anything, including power."},
-      {date:"Week 03",title:"The first market war",text:"Two trade empires begin undercutting each other, turning a simple price dispute into the season's first major conflict."},
-      {date:"Week 06",title:"The vault is breached",text:"A supposedly impossible robbery exposes hidden alliances and leaves the richest faction without its most valuable assets."},
-      {date:"Week 09",title:"The red auction",text:"Players bid on forbidden information, lost territory, and one item capable of deciding the entire endgame."},
-      {date:"Finale",title:"Only one fortune survives",text:"Every debt comes due as the final factions race to control the server's economy before the season closes."}
-    ]
-  },
-
+   
   gallery:{
     eyebrow:"Season 1 archive",
     title:"Frames worth remembering",
@@ -3136,7 +3039,6 @@ const ICONS={
   info:`<svg viewBox="0 0 24 24"><path d="M11 10h2v8h-2v-8Zm0-4h2v2h-2V6Zm1-4a10 10 0 1 1 0 20 10 10 0 0 1 0-20Zm0 2a8 8 0 1 0 0 16 8 8 0 0 0 0-16Z"/></svg>`,
   users:`<svg viewBox="0 0 24 24"><path d="M9 4a4 4 0 1 1 0 8 4 4 0 0 1 0-8Zm0 2a2 2 0 1 0 0 4 2 2 0 0 0 0-4Zm8 0a3 3 0 1 1 0 6 3 3 0 0 1 0-6Zm0 2a1 1 0 1 0 0 2 1 1 0 0 0 0-2ZM9 13c4.4 0 7 2.1 7 5v2H2v-2c0-2.9 2.6-5 7-5Zm0 2c-3.3 0-5 1.2-5 3h10c0-1.8-1.7-3-5-3Z"/></svg>`,
   play:`<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7L8 5Zm2 3.6 5.3 3.4-5.3 3.4V8.6Z"/></svg>`,
-  timeline:`<svg viewBox="0 0 24 24"><path d="M6 3h12v2H6V3Zm3 5h9v2H9V8Zm-3 5h12v2H6v-2Zm3 5h9v2H9v-2ZM3 3h2v2H3V3Zm0 5h2v2H3V8Zm0 5h2v2H3v-2Zm0 5h2v2H3v-2Z"/></svg>`,
   gallery:`<svg viewBox="0 0 24 24"><path d="M3 3h8v8H3V3Zm2 2v4h4V5H5Zm8-2h8v5h-8V3Zm2 2v1h4V5h-4ZM3 13h8v8H3v-8Zm2 2v4h4v-4H5Zm8-5h8v11h-8V10Zm2 2v7h4v-7h-4Z"/></svg>`,
   bag:`<svg viewBox="0 0 24 24"><path d="M7 7V6a5 5 0 0 1 10 0v1h3v14H4V7h3Zm2 0h6V6a3 3 0 0 0-6 0v1Zm-3 2v10h12V9h-1v2h-2V9H9v2H7V9H6Z"/></svg>`,
   help:`<svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 1 0 20 10 10 0 0 1 0-20Zm0 2a8 8 0 1 0 0 16 8 8 0 0 0 0-16Zm0 11.5a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5ZM12 6c2.3 0 4 1.3 4 3.3 0 1.4-.8 2.2-2 2.9-.9.6-1 .9-1 1.8h-2c0-1.7.5-2.4 1.8-3.3.8-.5 1.2-.9 1.2-1.5 0-.8-.7-1.3-2-1.3-1.1 0-1.8.5-2.4 1.3L8 8c.9-1.3 2.2-2 4-2Z"/></svg>`,
@@ -3188,7 +3090,6 @@ const DOM={
   rosterEmpty:$("rosterEmpty"),
   featuredVideo:$("featuredVideo"),
   videoList:$("videoList"),
-  timelineList:$("timelineList"),
   galleryFilters:$("galleryFilters"),
   galleryGrid:$("galleryGrid"),
   galleryCount:$("galleryCount"),
