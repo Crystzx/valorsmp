@@ -1439,153 +1439,6 @@ ul,ol{
 }
 
 /* ================================================================
-   WATCH
-   ================================================================ */
-.watch-layout{
-  display:grid;
-  grid-template-columns:1.35fr .65fr;
-  gap:20px;
-}
-.video-feature{
-  position:relative;
-  min-height:480px;
-  overflow:hidden;
-  border:1px solid var(--line);
-  border-radius:24px;
-  cursor:pointer;
-  background:#18121a;
-  box-shadow:0 32px 90px rgba(0,0,0,.42);
-}
-.video-feature::after{
-  position:absolute;
-  inset:0;
-  content:"";
-  background:linear-gradient(180deg,transparent 42%,rgba(6,5,7,.94)),linear-gradient(90deg,rgba(5,4,6,.22),transparent 55%);
-}
-.video-feature img{
-  width:100%;
-  height:100%;
-  object-fit:cover;
-  transition:transform .7s var(--ease);
-}
-.video-feature:hover img{
-  transform:scale(1.045);
-}
-.play-button{
-  position:absolute;
-  z-index:4;
-  left:50%;
-  top:43%;
-  width:72px;
-  height:72px;
-  display:grid;
-  place-items:center;
-  border:2px solid rgba(255,255,255,.85);
-  border-radius:50%;
-  background:rgba(var(--accent-rgb),.82);
-  box-shadow:0 0 0 12px rgba(255,255,255,.08);
-  transform:translate(-50%,-50%);
-  transition:.3s var(--spring);
-}
-.video-feature:hover .play-button{
-  transform:translate(-50%,-50%) scale(1.1);
-}
-.play-button svg{
-  width:24px;
-  margin-left:4px;
-  fill:currentColor;
-}
-.video-feature-copy{
-  position:absolute;
-  z-index:4;
-  left:30px;
-  right:30px;
-  bottom:26px;
-}
-.video-meta{
-  margin-bottom:7px;
-  color:var(--gold);
-  font-size:9px;
-  font-weight:900;
-  letter-spacing:.12em;
-  text-transform:uppercase;
-}
-.video-feature h3{
-  margin:0;
-  font-family:var(--heading);
-  font-size:clamp(34px,4vw,58px);
-  font-weight:400;
-  line-height:.95;
-  text-transform:uppercase;
-}
-.video-list{
-  display:grid;
-  gap:12px;
-}
-.video-card{
-  display:grid;
-  grid-template-columns:145px 1fr;
-  gap:14px;
-  min-height:110px;
-  padding:10px;
-  border:1px solid var(--line);
-  border-radius:12px;
-  cursor:pointer;
-  background:rgba(255,255,255,.025);
-  transition:.26s var(--spring);
-}
-.video-card:hover{
-  border-color:rgba(var(--accent-rgb),.42);
-  background:rgba(var(--accent-rgb),.055);
-  transform:translateX(5px);
-}
-.video-thumb{
-  position:relative;
-  overflow:hidden;
-  border-radius:8px;
-  background:#1a151b;
-}
-.video-thumb img{
-  width:100%;
-  height:100%;
-  object-fit:cover;
-}
-.duration{
-  position:absolute;
-  right:6px;
-  bottom:6px;
-  padding:3px 5px;
-  border-radius:3px;
-  background:rgba(0,0,0,.76);
-  font-family:var(--mono);
-  font-size:7px;
-}
-.video-card-copy{
-  display:flex;
-  flex-direction:column;
-  justify-content:center;
-}
-.video-card-copy small{
-  margin-bottom:5px;
-  color:var(--accent);
-  font-size:7px;
-  font-weight:900;
-  letter-spacing:.12em;
-  text-transform:uppercase;
-}
-.video-card-copy h3{
-  margin:0 0 7px;
-  font-size:12px;
-  line-height:1.35;
-  text-transform:uppercase;
-}
-.video-card-copy p{
-  margin:0;
-  color:#777079;
-  font-size:9px;
-}
-
-/* ================================================================
    TIMELINE
    ================================================================ */
 .timeline{
@@ -2009,7 +1862,6 @@ ul,ol{
    ================================================================ */
 @media(max-width:1160px){
   .roster-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
-  .watch-layout{grid-template-columns:1fr}
   .video-list{grid-template-columns:repeat(2,1fr)}
   .credits-grid{grid-template-columns:repeat(2,1fr)}
 }
@@ -2895,26 +2747,6 @@ ul,ol{
   </section>
 
   <!-- ==============================================================
-       WATCH
-       ============================================================== -->
-  <section class="section raised" id="watch" data-section>
-    <div class="watermark" aria-hidden="true">Watch</div>
-    <div class="inner">
-      <div class="heading-row reveal">
-        <div>
-          <div class="eyebrow" id="watchEyebrow">Latest from the season</div>
-          <h2 class="section-title" id="watchTitle">Watch Valor SMP</h2>
-        </div>
-        <a class="btn ghost" id="watchChannel" href="#" target="_blank" rel="noopener">View all uploads</a>
-      </div>
-      <div class="watch-layout">
-        <article class="video-feature reveal left" id="featuredVideo"></article>
-        <div class="video-list reveal right" id="videoList"></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ==============================================================
        TIMELINE
        ============================================================== -->
   <section class="section dark" id="timeline" data-section>
@@ -3138,7 +2970,6 @@ const CONFIG={
     {label:"Home",target:"home",icon:"home"},
     {label:"About",target:"about",icon:"info"},
     {label:"Roster",target:"roster",icon:"users"},
-    {label:"Watch",target:"watch",icon:"play"},
     {label:"Timeline",target:"timeline",icon:"timeline"},
     {label:"Gallery",target:"gallery",icon:"gallery"},
     {divider:true},
@@ -3230,36 +3061,6 @@ const CONFIG={
       }
     ]
   },
-  watch:{
-    eyebrow:"Latest from the season",
-    title:"Watch Valor SMP",
-    channelUrl:"#",
-    featured:{
-      title:"The heist that changed the entire server",
-      category:"Season 1",
-      image:"",
-      artStyle:"featured",
-      youtubeId:""
-    },
-    videos:[
-      {title:"I built the richest city on the server",category:"Crimson",views:"1.4M views",duration:"18:42",image:"",artStyle:"city",youtubeId:""},
-      {title:"The trap nobody saw coming",category:"Glacier",views:"890K views",duration:"22:10",image:"",artStyle:"trap",youtubeId:""},
-      {title:"Minecraft's most dangerous auction",category:"Violet",views:"2.1M views",duration:"16:08",image:"",artStyle:"auction",youtubeId:""},
-      {title:"I gambled everything and won",category:"Lucky",views:"734K views",duration:"14:55",image:"",artStyle:"gamble",youtubeId:""}
-    ]
-  },
-  timeline:{
-    eyebrow:"The season so far",
-    title:"A story in motion",
-    description:"Use this timeline for major events, applications, release dates, lore moments, tournaments, or anything else that matters to your community.",
-    events:[
-      {date:"Week 01",title:"The gates open",text:"Twenty-four creators enter a brand-new world with one shared rule: wealth can purchase almost anything, including power."},
-      {date:"Week 03",title:"The first market war",text:"Two trade empires begin undercutting each other, turning a simple price dispute into the season's first major conflict."},
-      {date:"Week 06",title:"The vault is breached",text:"A supposedly impossible robbery exposes hidden alliances and leaves the richest faction without its most valuable assets."},
-      {date:"Week 09",title:"The red auction",text:"Players bid on forbidden information, lost territory, and one item capable of deciding the entire endgame."},
-      {date:"Finale",title:"Only one fortune survives",text:"Every debt comes due as the final factions race to control the server's economy before the season closes."}
-    ]
-  },
 
   gallery:{
     eyebrow:"Season 1 archive",
@@ -3283,11 +3084,10 @@ const CONFIG={
     ctaTitle:"",
     ctaText:"Applications and announcements happen on our Discord.",
     ctaButton:"Join the Discord",
-    ctaUrl:"https://dsc.gg/smpmoney",
+    ctaUrl:"https://dsc.gg/smpvalor",
     links:[
       {label:"Home",target:"home"},
       {label:"Roster",target:"roster"},
-      {label:"Watch",target:"watch"},
       {label:"Gallery",target:"gallery"},
       {label:"FAQ",target:"faq"}
     ],
@@ -3302,7 +3102,7 @@ const CONFIG={
     title:"Questions, answered.",
     text:"",
     buttonText:"Join the Discord",
-    buttonUrl:"https://dsc.gg/smpmoney",
+    buttonUrl:"https://dsc.gg/smpvalor",
     items:[
       {question:"What is Valor SMP?",answer:"Valor SMP is a 3-month intensive event, where 6 teams of 6 players compete to win the season Teams earn money through playing events, raiding bases, and killing other teams."},
       {question:"Can I apply to join?",answer:"Yes, when applications are open. Join our Discord server using dsc.gg/smpvalor. Submit a video-application through our designated #applications channel."},
@@ -3607,9 +3407,6 @@ function galleryImage(item,index){
 function memberImage(member){
   return member.image||characterArt(member.name,member.artStyle);
 }
-function watchImage(video){
-  return video.image||videoArt(video.title,video.artStyle);
-}
 
 /* ================================================================
    THEME + CONTENT RENDERING
@@ -3788,47 +3585,6 @@ function openMember(index){
   openModal(DOM.memberModal);
 }
 
-function renderWatch(){
-  const watch=CONFIG.watch;
-  text("watchEyebrow",watch.eyebrow);
-  text("watchTitle",watch.title);
-  $("watchChannel").href=watch.channelUrl||"#";
-
-  const featured=watch.featured;
-  DOM.featuredVideo.dataset.youtube=featured.youtubeId||"";
-  DOM.featuredVideo.dataset.title=featured.title;
-  DOM.featuredVideo.innerHTML=`
-    <img src="${watchImage(featured)}" alt="${xml(featured.title)} thumbnail" loading="lazy">
-    <span class="play-button">${ICONS.play}</span>
-    <div class="video-feature-copy">
-      <div class="video-meta">${xml(featured.category)}</div>
-      <h3>${xml(featured.title)}</h3>
-    </div>
-  `;
-
-  DOM.videoList.innerHTML=watch.videos.map((video,index)=>`
-    <article class="video-card" role="button" tabindex="0" data-video-index="${index}" data-youtube="${xml(video.youtubeId||"")}" data-title="${xml(video.title)}">
-      <div class="video-thumb">
-        <img src="${watchImage(video)}" alt="${xml(video.title)} thumbnail" loading="lazy">
-        <span class="duration">${xml(video.duration)}</span>
-      </div>
-      <div class="video-card-copy">
-        <small>${xml(video.category)}</small>
-        <h3>${xml(video.title)}</h3>
-        <p>${xml(video.views)}</p>
-      </div>
-    </article>
-  `).join("");
-}
-
-function openVideo(youtubeId,title){
-  if(youtubeId){
-    DOM.videoFrame.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(youtubeId)}?autoplay=1&rel=0" title="${xml(title)}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;
-  }else{
-    DOM.videoFrame.innerHTML=`<div class="video-fallback"><div><strong>${xml(title)}</strong><span>Add a YouTube video ID in CONFIG.watch to play the real upload here.</span></div></div>`;
-  }
-  openModal(DOM.videoModal);
-}
 
 function renderTimeline(){
   const timeline=CONFIG.timeline;
@@ -4421,7 +4177,6 @@ function initialize(){
   renderAbout();
   renderStats();
   renderRoster();
-  renderWatch();
   renderTimeline();
   renderGallery();
   renderFaq();
