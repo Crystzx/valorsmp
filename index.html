@@ -1040,164 +1040,6 @@ ul,ol{
 }
 
 /* ================================================================
-   ABOUT SECTION
-   ================================================================ */
-.about-layout{
-  display:grid;
-  grid-template-columns:.9fr 1.1fr;
-  align-items:stretch;
-  gap:26px;
-}
-.about-visual{
-  position:relative;
-  min-height:500px;
-  overflow:hidden;
-  border:1px solid var(--line);
-  border-radius:24px;
-  background:radial-gradient(circle at 70% 25%,rgba(var(--gold-rgb),.24),transparent 28%),linear-gradient(150deg,#37080a,#ed2017 52%,#160c13);
-  box-shadow:0 32px 90px rgba(0,0,0,.42);
-}
-.about-visual::before{
-  position:absolute;
-  inset:0;
-  content:"";
-  opacity:.45;
-  background:linear-gradient(120deg,transparent 42%,#240d14 43% 55%,transparent 56%),repeating-linear-gradient(105deg,transparent 0 42px,rgba(255,255,255,.06) 43px 44px);
-}
-.about-figure{
-  position:absolute;
-  right:8%;
-  bottom:-8%;
-  width:67%;
-  aspect-ratio:.68;
-  background:radial-gradient(ellipse at 52% 15%,#171019 0 12%,transparent 12.5%),linear-gradient(108deg,transparent 27%,#171019 28% 45%,transparent 46%),linear-gradient(70deg,transparent 32%,#1d111a 33% 59%,transparent 60%);
-  filter:drop-shadow(-18px 16px 0 rgba(75,5,9,.45));
-  transform:skew(-4deg);
-}
-.about-stamp{
-  position:absolute;
-  left:28px;
-  top:28px;
-  width:105px;
-  aspect-ratio:1;
-  display:grid;
-  place-items:center;
-  border:2px solid rgba(255,255,255,.62);
-  border-radius:50%;
-  color:rgba(255,255,255,.86);
-  font-family:var(--heading);
-  font-size:19px;
-  line-height:1;
-  text-align:center;
-  text-transform:uppercase;
-  transform:rotate(-12deg);
-}
-.about-stamp::before{
-  position:absolute;
-  inset:8px;
-  content:"";
-  border:1px dashed rgba(255,255,255,.42);
-  border-radius:50%;
-}
-.about-label{
-  position:absolute;
-  left:28px;
-  bottom:28px;
-  max-width:250px;
-}
-.about-label strong{
-  display:block;
-  margin-bottom:5px;
-  font-family:var(--heading);
-  font-size:35px;
-  font-weight:400;
-  line-height:.95;
-  text-transform:uppercase;
-}
-.about-label span{
-  color:rgba(255,255,255,.67);
-  font-size:11px;
-  font-weight:700;
-  letter-spacing:.08em;
-  text-transform:uppercase;
-}
-.about-copy{
-  display:grid;
-  grid-template-rows:auto 1fr;
-  gap:18px;
-}
-.about-lead{
-  padding:32px;
-  border:1px solid var(--line);
-  border-radius:24px;
-  background:linear-gradient(145deg,rgba(255,255,255,.055),rgba(255,255,255,.015));
-  box-shadow:0 10px 30px rgba(0,0,0,.24);
-}
-.about-lead p{
-  max-width:690px;
-  margin:0;
-  color:#d2ccd4;
-  font-size:clamp(18px,2vw,27px);
-  font-weight:700;
-  line-height:1.55;
-}
-.about-lead em{
-  color:var(--gold);
-  font-style:normal;
-}
-.feature-grid{
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:18px;
-}
-.feature-card{
-  position:relative;
-  min-height:210px;
-  padding:26px;
-  overflow:hidden;
-  border:1px solid var(--line);
-  border-radius:14px;
-  background:#121014;
-  transition:.35s var(--spring);
-}
-.feature-card::after{
-  position:absolute;
-  right:-34px;
-  bottom:-52px;
-  width:130px;
-  height:130px;
-  content:"";
-  border:1px solid rgba(var(--accent-rgb),.22);
-  border-radius:50%;
-  box-shadow:0 0 0 18px rgba(var(--accent-rgb),.025);
-}
-.feature-card:hover{
-  border-color:rgba(var(--accent-rgb),.48);
-  background:#171217;
-  transform:translateY(-7px);
-}
-.feature-number{
-  margin-bottom:34px;
-  color:var(--accent);
-  font-family:var(--heading);
-  font-size:48px;
-  line-height:.8;
-}
-.feature-card h3{
-  margin-bottom:8px;
-  font-size:14px;
-  font-weight:900;
-  letter-spacing:.055em;
-  text-transform:uppercase;
-}
-.feature-card p{
-  margin:0;
-  color:var(--soft);
-  font-size:12px;
-  line-height:1.7;
-}
-
-/* ================================================================
    STATS
    ================================================================ */
 .stats{
@@ -2019,8 +1861,6 @@ ul,ol{
   .brand{width:43px;height:43px}
   .side-link{min-height:48px}
   .heading-row{align-items:flex-start;flex-direction:column}
-  .about-layout,.faq-layout{grid-template-columns:1fr}
-  .about-visual{min-height:430px}
   .faq-aside{position:static}
   .stats{grid-template-columns:repeat(2,1fr)}
   .stat:nth-child(2)::after{display:none}
@@ -2059,8 +1899,6 @@ ul,ol{
   .server-line{flex-direction:column;gap:5px}
   .hero-badge{position:relative;right:auto;bottom:auto;display:inline-block;margin-top:25px}
   .hero-scroll{display:none}
-  .about-visual{min-height:360px}
-  .about-lead{padding:24px}
   .stats{grid-template-columns:1fr}
   .stat,.stat:nth-child(-n+2){border-bottom:1px solid rgba(255,255,255,.09)}
   .stat::after{display:none}
@@ -2835,39 +2673,6 @@ ul,ol{
   </section>
 
   <!-- ==============================================================
-       ABOUT
-       ============================================================== -->
-  <section class="section raised" id="about" data-section>
-    <div class="watermark" aria-hidden="true">Story</div>
-    <div class="inner">
-      <div class="heading-row reveal">
-        <div>
-          <div class="eyebrow" id="aboutEyebrow">Inside the server</div>
-          <h2 class="section-title" id="aboutTitle">A season built around greed.</h2>
-        </div>
-        <p class="section-copy" id="aboutDescription"></p>
-      </div>
-
-      <div class="about-layout">
-        <div class="about-visual reveal left">
-          <div class="about-figure" aria-hidden="true"></div>
-          <div class="about-stamp" id="aboutStamp">Season<br>Six</div>
-          <div class="about-label">
-            <strong id="aboutVisualTitle">Every choice has a price.</strong>
-            <span id="aboutVisualCaption">Original stories. Real rivalries.</span>
-          </div>
-        </div>
-        <div class="about-copy">
-          <article class="about-lead reveal right">
-            <p id="aboutLead"></p>
-          </article>
-          <div class="feature-grid" id="featureGrid"></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ==============================================================
        STATS
        ============================================================== -->
   <div class="stats" id="stats"></div>
@@ -3136,7 +2941,6 @@ const CONFIG={
   },
   navigation:[
     {label:"Home",target:"home",icon:"home"},
-    {label:"About",target:"about",icon:"info"},
     {label:"Roster",target:"roster",icon:"users"},
     {label:"Watch",target:"watch",icon:"play"},
     {label:"Timeline",target:"timeline",icon:"timeline"},
@@ -3173,21 +2977,6 @@ const CONFIG={
     },
     buttons:[
       {text:"View Roster",href:"#roster",style:"light",icon:"live",newTab:false},
-    ]
-  },
-  about:{
-    eyebrow:"Inside the server",
-    title:"A season built around greed.",
-    description:"A creator-driven Minecraft experience where alliances collapse, fortunes change hands, and every decision pushes the story forward.",
-    stamp:"Season\nSix",
-    visualTitle:"Every choice has a price.",
-    visualCaption:"Original stories. Real rivalries.",
-    lead:"This is not a normal survival server. It is a <em>cinematic world</em> shaped by ambitious players, dangerous deals, custom events, and consequences that last all season.",
-    features:[
-      {number:"01",title:"Cinematic storytelling",text:"Scripted events, custom builds, original lore, and moments designed to feel bigger than ordinary survival gameplay."},
-      {number:"02",title:"Competitive economy",text:"Players build empires, control resources, climb public rankings, and risk everything for influence."},
-      {number:"03",title:"Creator focused",text:"Every member has room to create their own arc while contributing to one connected season-long story."},
-      {number:"04",title:"Community powered",text:"Viewers follow rivalries, vote in events, discover perspectives, and shape how the season is remembered."}
     ]
   },
   stats:[
