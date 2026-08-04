@@ -2610,50 +2610,7 @@ ul,ol{
     </div>
   </section>
 
-  <!-- ==============================================================
-       WATCH
-       ============================================================== -->
-  <section class="section raised" id="watch" data-section>
-    <div class="watermark" aria-hidden="true">Watch</div>
-    <div class="inner">
-      <div class="heading-row reveal">
-        <div>
-          <div class="eyebrow" id="watchEyebrow">Latest from the season</div>
-          <h2 class="section-title" id="watchTitle">Watch Valor SMP</h2>
-        </div>
-        <a class="btn ghost" id="watchChannel" href="#" target="_blank" rel="noopener">View all uploads</a>
-      </div>
-      <div class="watch-layout">
-        <article class="video-feature reveal left" id="featuredVideo"></article>
-        <div class="video-list reveal right" id="videoList"></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ==============================================================
-       PHASE 2 — CINEMATIC GALLERY
-       ============================================================== -->
-  <section class="section raised" id="gallery" data-section>
-    <div class="watermark" aria-hidden="true">Moments</div>
-    <div class="inner">
-      <div class="heading-row reveal blur-in">
-        <div>
-          <div class="eyebrow" id="galleryEyebrow"></div>
-          <h2 class="section-title" id="galleryTitle"></h2>
-        </div>
-        <p class="section-copy" id="galleryDescription"></p>
-      </div>
-      <div class="gallery-shell reveal blur-in spotlight-card">
-        <div class="gallery-toolbar">
-          <div class="gallery-filters" id="galleryFilters"></div>
-          <div class="gallery-count" id="galleryCount"></div>
-        </div>
-        <div class="gallery-grid" id="galleryGrid"></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ==============================================================
+   <!-- ==============================================================
        FAQ
        ============================================================== -->
   <section class="section raised" id="faq" data-section>
@@ -2835,8 +2792,6 @@ const CONFIG={
   navigation:[
     {label:"Home",target:"home",icon:"home"},
     {label:"Roster",target:"roster",icon:"users"},
-    {label:"Watch",target:"watch",icon:"play"},
-    {label:"Gallery",target:"gallery",icon:"gallery"},
     {divider:true},
     {label:"FAQ",target:"faq",icon:"help"},
     {label:"Credits",target:"credits",icon:"star"}
@@ -2910,33 +2865,6 @@ const CONFIG={
       }
     ]
   },
-  watch:{
-    eyebrow:"Latest from the season",
-    title:"Watch Valor SMP",
-    channelUrl:"#",
-    featured:{
-      title:"The heist that changed the entire server",
-      category:"Season 1",
-      image:"",
-      artStyle:"featured",
-      youtubeId:""
-    },
-    videos:[
-      {title:"I built the richest city on the server",category:"Crimson",views:"1.4M views",duration:"18:42",image:"",artStyle:"city",youtubeId:""},
-      {title:"The trap nobody saw coming",category:"Glacier",views:"890K views",duration:"22:10",image:"",artStyle:"trap",youtubeId:""},
-      {title:"Minecraft's most dangerous auction",category:"Violet",views:"2.1M views",duration:"16:08",image:"",artStyle:"auction",youtubeId:""},
-      {title:"I gambled everything and won",category:"Lucky",views:"734K views",duration:"14:55",image:"",artStyle:"gamble",youtubeId:""}
-    ]
-  },
-   
-  gallery:{
-    eyebrow:"",
-    title:"",
-    description:"",
-    filters:[""],
-    items:[
-    ]
-  },
   footer:{
     description:"Valor SMP is a 3-month intensive event, where 6 teams of 6 players compete to win the season Teams earn money through playing events, raiding bases, and killing other teams.",
     status:"",
@@ -2947,8 +2875,6 @@ const CONFIG={
     links:[
       {label:"Home",target:"home"},
       {label:"Roster",target:"roster"},
-      {label:"Watch",target:"watch"},
-      {label:"Gallery",target:"gallery"},
       {label:"FAQ",target:"faq"}
     ],
     legal:[
@@ -3258,15 +3184,9 @@ function galleryArt(title,style="auction",index=0){
     </svg>
   `);
 }
-function galleryImage(item,index){
-  return item.image||galleryArt(item.title,item.artStyle,index);
-}
 
 function memberImage(member){
   return member.image||characterArt(member.name,member.artStyle);
-}
-function watchImage(video){
-  return video.image||videoArt(video.title,video.artStyle);
 }
 
 /* ================================================================
@@ -3428,72 +3348,6 @@ function openMember(index){
   openModal(DOM.memberModal);
 }
 
-
-let activeGalleryFilter="All";
-let currentGalleryIndex=0;
-function galleryVisibleIndexes(){
-  return CONFIG.gallery.items
-    .map((item,index)=>({item,index}))
-    .filter(entry=>activeGalleryFilter==="All"||entry.item.category===activeGalleryFilter)
-    .map(entry=>entry.index);
-}
-function renderGallery(){
-  const gallery=CONFIG.gallery;
-  text("galleryEyebrow",gallery.eyebrow);
-  text("galleryTitle",gallery.title);
-  text("galleryDescription",gallery.description);
-  DOM.galleryFilters.innerHTML=gallery.filters.map((filter,index)=>`
-    <button class="filter${index===0?" active":""}" type="button" data-gallery-filter="${xml(filter)}">${xml(filter)}</button>
-  `).join("");
-  DOM.galleryGrid.innerHTML=gallery.items.map((item,index)=>`
-    <article class="gallery-item ${xml(item.size||"")} reveal spotlight-card" role="button" tabindex="0" data-gallery-index="${index}" data-gallery-category="${xml(item.category)}" style="--delay:${(index%4)*65}ms">
-      <img src="${galleryImage(item,index)}" alt="${xml(item.title)}" loading="lazy">
-      <span class="gallery-index">${String(index+1).padStart(2,"0")}</span>
-      <span class="gallery-expand">${ICONS.gallery}</span>
-      <div class="gallery-item-meta">
-        <small>${xml(item.category)}</small>
-        <h3>${xml(item.title)}</h3>
-        <p>${xml(item.caption)}</p>
-      </div>
-    </article>
-  `).join("");
-  updateGalleryCount(gallery.items.length);
-}
-function updateGalleryCount(count){
-  DOM.galleryCount.textContent=`${count} moment${count===1?"":"s"} shown`;
-}
-function filterGallery(filter){
-  activeGalleryFilter=filter;
-  let visible=0;
-  DOM.galleryFilters.querySelectorAll("[data-gallery-filter]").forEach(button=>button.classList.toggle("active",button.dataset.galleryFilter===filter));
-  DOM.galleryGrid.querySelectorAll(".gallery-item").forEach(card=>{
-    const show=filter==="All"||card.dataset.galleryCategory===filter;
-    card.classList.toggle("hidden",!show);
-    if(show) visible++;
-  });
-  updateGalleryCount(visible);
-}
-function openGallery(index){
-  const item=CONFIG.gallery.items[index];
-  if(!item) return;
-  currentGalleryIndex=index;
-  DOM.galleryModalImage.src=galleryImage(item,index);
-  DOM.galleryModalImage.alt=item.title;
-  DOM.galleryModalNumber.textContent=String(index+1).padStart(2,"0");
-  DOM.galleryModalCategory.textContent=item.category;
-  DOM.galleryModalTitle.textContent=item.title;
-  DOM.galleryModalCaption.textContent=item.caption;
-  openModal(DOM.galleryModal);
-}
-function shiftGallery(direction){
-  const visible=galleryVisibleIndexes();
-  if(!visible.length) return;
-  let position=visible.indexOf(currentGalleryIndex);
-  if(position<0) position=0;
-  position=(position+direction+visible.length)%visible.length;
-  openGallery(visible[position]);
-}
-
 function renderFooter(){
   const footer=CONFIG.footer;
   text("footerDescription",footer.description);
@@ -3586,51 +3440,6 @@ function bindEvents(){
     openMember(Number(card.dataset.memberIndex));
   });
 
-  DOM.featuredVideo.addEventListener("click",()=>{
-    openVideo(DOM.featuredVideo.dataset.youtube,DOM.featuredVideo.dataset.title);
-  });
-
-  DOM.featuredVideo.addEventListener("keydown",event=>{
-    if(event.key==="Enter"||event.key===" "){
-      event.preventDefault();
-      openVideo(DOM.featuredVideo.dataset.youtube,DOM.featuredVideo.dataset.title);
-    }
-  });
-
-  DOM.videoList.addEventListener("click",event=>{
-    const card=event.target.closest("[data-video-index]");
-    if(card) openVideo(card.dataset.youtube,card.dataset.title);
-  });
-
-  DOM.videoList.addEventListener("keydown",event=>{
-    if(event.key!=="Enter"&&event.key!==" ") return;
-    const card=event.target.closest("[data-video-index]");
-    if(!card) return;
-    event.preventDefault();
-    openVideo(card.dataset.youtube,card.dataset.title);
-  });
-
-
-  DOM.galleryFilters.addEventListener("click",event=>{
-    const button=event.target.closest("[data-gallery-filter]");
-    if(button) filterGallery(button.dataset.galleryFilter);
-  });
-
-  DOM.galleryGrid.addEventListener("click",event=>{
-    const item=event.target.closest("[data-gallery-index]");
-    if(item) openGallery(Number(item.dataset.galleryIndex));
-  });
-
-  DOM.galleryGrid.addEventListener("keydown",event=>{
-    if(event.key!=="Enter"&&event.key!==" ") return;
-    const item=event.target.closest("[data-gallery-index]");
-    if(!item) return;
-    event.preventDefault();
-    openGallery(Number(item.dataset.galleryIndex));
-  });
-
-  DOM.galleryPrev.addEventListener("click",()=>shiftGallery(-1));
-  DOM.galleryNext.addEventListener("click",()=>shiftGallery(1));
 
   DOM.faqList.addEventListener("click",event=>{
     const question=event.target.closest(".faq-question");
