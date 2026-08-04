@@ -1649,149 +1649,6 @@ ul,ol{
 }
 
 /* ================================================================
-   MERCH
-   ================================================================ */
-.merch-layout{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  align-items:center;
-  gap:60px;
-}
-.merch-art{
-  position:relative;
-  min-height:560px;
-}
-.merch-circle{
-  position:absolute;
-  left:50%;
-  top:50%;
-  width:min(510px,88%);
-  aspect-ratio:1;
-  border:1px solid rgba(255,255,255,.2);
-  border-radius:50%;
-  transform:translate(-50%,-50%);
-  box-shadow:0 0 0 25px rgba(255,255,255,.035),0 0 0 52px rgba(255,255,255,.02);
-}
-.shirt{
-  position:absolute;
-  left:50%;
-  top:50%;
-  width:min(390px,76%);
-  aspect-ratio:.82;
-  transform:translate(-50%,-50%) rotate(-4deg);
-  filter:drop-shadow(0 42px 42px rgba(0,0,0,.3));
-}
-.shirt-body{
-  position:absolute;
-  left:23%;
-  right:23%;
-  top:13%;
-  bottom:4%;
-  border-radius:16px 16px 25px 25px;
-  background:linear-gradient(90deg,rgba(255,255,255,.09),transparent 16% 84%,rgba(0,0,0,.13)),#151217;
-}
-.sleeve{
-  position:absolute;
-  top:15%;
-  width:34%;
-  height:34%;
-  border-radius:13px;
-  background:#171319;
-}
-.sleeve.left{
-  left:6%;
-  transform:rotate(22deg);
-}
-.sleeve.right{
-  right:6%;
-  transform:rotate(-22deg);
-}
-.shirt-neck{
-  position:absolute;
-  z-index:3;
-  left:50%;
-  top:8%;
-  width:25%;
-  height:15%;
-  border:11px solid #0b090c;
-  border-top:0;
-  border-radius:0 0 50% 50%;
-  transform:translateX(-50%);
-}
-.shirt-print{
-  position:absolute;
-  z-index:3;
-  left:50%;
-  top:42%;
-  width:45%;
-  color:var(--accent);
-  font-family:var(--heading);
-  font-size:clamp(30px,5vw,64px);
-  line-height:.82;
-  text-align:center;
-  text-shadow:4px 4px 0 #59100f;
-  text-transform:uppercase;
-  transform:translate(-50%,-50%) rotate(-4deg);
-}
-.merch-tag{
-  position:absolute;
-  right:7%;
-  top:18%;
-  padding:13px 15px;
-  border:2px solid #151217;
-  border-radius:7px;
-  color:#151217;
-  background:var(--gold);
-  box-shadow:0 5px 0 rgba(0,0,0,.23);
-  font-size:10px;
-  font-weight:900;
-  text-transform:uppercase;
-  transform:rotate(8deg);
-}
-.merch-price{
-  margin-bottom:17px;
-  color:var(--gold);
-  font-family:var(--mono);
-  font-size:13px;
-  font-weight:700;
-  letter-spacing:.12em;
-  text-transform:uppercase;
-}
-.merch-copy h2{
-  margin:0 0 22px;
-  font-family:var(--heading);
-  font-size:clamp(56px,7.5vw,108px);
-  font-weight:400;
-  letter-spacing:-.04em;
-  line-height:.83;
-  text-transform:uppercase;
-}
-.merch-copy p{
-  max-width:520px;
-  margin-bottom:29px;
-  color:rgba(255,255,255,.76);
-  font-size:13px;
-  line-height:1.78;
-}
-.merch-details{
-  display:flex;
-  flex-wrap:wrap;
-  gap:9px;
-  margin-bottom:30px;
-}
-.merch-chip{
-  padding:8px 10px;
-  border:1px solid rgba(255,255,255,.18);
-  border-radius:6px;
-  color:rgba(255,255,255,.78);
-  background:rgba(255,255,255,.055);
-  font-size:8px;
-  font-weight:900;
-  letter-spacing:.09em;
-  text-transform:uppercase;
-}
-
-/* ================================================================
    FAQ + CREDITS + FOOTER
    ================================================================ */
 .faq-layout{
@@ -2162,10 +2019,9 @@ ul,ol{
   .brand{width:43px;height:43px}
   .side-link{min-height:48px}
   .heading-row{align-items:flex-start;flex-direction:column}
-  .about-layout,.faq-layout,.merch-layout{grid-template-columns:1fr}
+  .about-layout,.faq-layout{grid-template-columns:1fr}
   .about-visual{min-height:430px}
   .faq-aside{position:static}
-  .merch-copy{order:-1}
   .stats{grid-template-columns:repeat(2,1fr)}
   .stat:nth-child(2)::after{display:none}
   .stat:nth-child(-n+2){border-bottom:1px solid rgba(255,255,255,.09)}
@@ -2213,7 +2069,6 @@ ul,ol{
   .member{min-height:490px}
   .video-feature{min-height:360px}
   .video-card{grid-template-columns:120px 1fr}
-  .merch-art{min-height:410px}
   .faq-answer p{padding-left:0;padding-right:0}
   .modal-stats{grid-template-columns:1fr}
 }
@@ -2969,9 +2824,9 @@ ul,ol{
       <p class="hero-subtitle" id="heroSubtitle">— The Season of Trials —</p>
       <div class="hero-buttons" id="heroButtons"></div>
       <div class="server-line" id="serverLine">
-        <span id="serverStatus">Server Online</span>
+        <span id="serverStatus"></span>
         <span>•</span>
-        <button id="copyServer" type="button">play.yourserver.net</button>
+        <button id="copyServer" type="button"></button>
       </div>
     </div>
 
@@ -3096,34 +2951,6 @@ ul,ol{
           <div class="gallery-count" id="galleryCount">0 moments shown</div>
         </div>
         <div class="gallery-grid" id="galleryGrid"></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ==============================================================
-       MERCH
-       ============================================================== -->
-  <section class="section red" id="merch" data-section>
-    <div class="inner">
-      <div class="merch-layout">
-        <div class="merch-art reveal left">
-          <div class="merch-circle"></div>
-          <div class="shirt" aria-hidden="true">
-            <div class="sleeve left"></div>
-            <div class="sleeve right"></div>
-            <div class="shirt-body"></div>
-            <div class="shirt-neck"></div>
-            <div class="shirt-print" id="shirtPrint">Money<br>SMP</div>
-          </div>
-          <div class="merch-tag" id="merchTag">Limited drop</div>
-        </div>
-        <div class="merch-copy reveal right">
-          <div class="merch-price" id="merchPrice">From $29.99</div>
-          <h2 id="merchTitle">Wear the season.</h2>
-          <p id="merchText"></p>
-          <div class="merch-details" id="merchDetails"></div>
-          <a class="btn dark" id="merchButton" href="#" target="_blank" rel="noopener">Open the store</a>
-        </div>
       </div>
     </div>
   </section>
@@ -3315,7 +3142,6 @@ const CONFIG={
     {label:"Timeline",target:"timeline",icon:"timeline"},
     {label:"Gallery",target:"gallery",icon:"gallery"},
     {divider:true},
-    {label:"Merch",target:"merch",icon:"bag"},
     {label:"FAQ",target:"faq",icon:"help"},
     {label:"Credits",target:"credits",icon:"star"}
   ],
@@ -3471,16 +3297,6 @@ const CONFIG={
       {label:"Contact",url:"#"}
     ]
   },
-  merch:{
-    price:"From $29.99",
-    title:"Wear the season.",
-    text:"Turn this section into your store launch, application callout, Discord promotion, or server trailer. The artwork is made with CSS, so the page works before you upload product photos.",
-    printText:"Valor\nSMP",
-    tag:"Limited drop",
-    details:["Heavyweight cotton","Season 6 print","Worldwide shipping"],
-    buttonText:"Open the store",
-    buttonUrl:"#"
-  },
   faq:{
     eyebrow:"Need to know",
     title:"Questions, answered.",
@@ -3595,7 +3411,6 @@ const DOM={
   galleryModalCaption:$("galleryModalCaption"),
   galleryPrev:$("galleryPrev"),
   galleryNext:$("galleryNext"),
-  merchDetails:$("merchDetails"),
   faqList:$("faqList"),
   creditsGrid:$("creditsGrid"),
   memberModal:$("memberModal"),
@@ -4109,19 +3924,6 @@ function renderFooter(){
   cta.innerHTML=`${ICONS.discord}<span>${xml(footer.ctaButton)}</span>`;
 }
 
-function renderMerch(){
-  const merch=CONFIG.merch;
-  text("merchPrice",merch.price);
-  text("merchTitle",merch.title);
-  text("merchText",merch.text);
-  html("shirtPrint",xml(merch.printText).replaceAll("\n","<br>"));
-  text("merchTag",merch.tag);
-  DOM.merchDetails.innerHTML=merch.details.map(detail=>`<span class="merch-chip">${xml(detail)}</span>`).join("");
-  const button=$("merchButton");
-  button.href=merch.buttonUrl||"#";
-  button.innerHTML=`${ICONS.bag}<span>${xml(merch.buttonText)}</span>`;
-}
-
 function renderFaq(){
   const faq=CONFIG.faq;
   text("faqEyebrow",faq.eyebrow);
@@ -4622,7 +4424,6 @@ function initialize(){
   renderWatch();
   renderTimeline();
   renderGallery();
-  renderMerch();
   renderFaq();
   renderCredits();
   renderFooter();
