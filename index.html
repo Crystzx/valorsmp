@@ -1040,51 +1040,6 @@ ul,ol{
 }
 
 /* ================================================================
-   STATS
-   ================================================================ */
-.stats{
-  position:relative;
-  z-index:5;
-  display:grid;
-  grid-template-columns:repeat(4,1fr);
-  border-top:1px solid rgba(255,255,255,.13);
-  border-bottom:1px solid rgba(255,255,255,.13);
-  background:#0c0a0d;
-}
-.stat{
-  position:relative;
-  padding:38px 28px;
-  text-align:center;
-}
-.stat:not(:last-child)::after{
-  position:absolute;
-  top:24%;
-  right:0;
-  width:1px;
-  height:52%;
-  content:"";
-  background:rgba(255,255,255,.1);
-}
-.stat strong{
-  display:block;
-  margin-bottom:4px;
-  font-family:var(--heading);
-  font-size:clamp(42px,4.8vw,70px);
-  font-weight:400;
-  line-height:.95;
-}
-.stat-suffix{
-  color:var(--gold);
-}
-.stat span:last-child{
-  color:#827a84;
-  font-size:9px;
-  font-weight:900;
-  letter-spacing:.16em;
-  text-transform:uppercase;
-}
-
-/* ================================================================
    ROSTER
    ================================================================ */
 .roster-controls{
@@ -1862,9 +1817,6 @@ ul,ol{
   .side-link{min-height:48px}
   .heading-row{align-items:flex-start;flex-direction:column}
   .faq-aside{position:static}
-  .stats{grid-template-columns:repeat(2,1fr)}
-  .stat:nth-child(2)::after{display:none}
-  .stat:nth-child(-n+2){border-bottom:1px solid rgba(255,255,255,.09)}
   .member-modal{grid-template-columns:1fr}
   .member-modal-visual{min-height:430px;max-height:52vh}
 }
@@ -1899,10 +1851,6 @@ ul,ol{
   .server-line{flex-direction:column;gap:5px}
   .hero-badge{position:relative;right:auto;bottom:auto;display:inline-block;margin-top:25px}
   .hero-scroll{display:none}
-  .stats{grid-template-columns:1fr}
-  .stat,.stat:nth-child(-n+2){border-bottom:1px solid rgba(255,255,255,.09)}
-  .stat::after{display:none}
-  .stat:last-child{border-bottom:0}
   .roster-grid{grid-template-columns:1fr}
   .member{min-height:490px}
   .video-feature{min-height:360px}
@@ -2673,11 +2621,6 @@ ul,ol{
   </section>
 
   <!-- ==============================================================
-       STATS
-       ============================================================== -->
-  <div class="stats" id="stats"></div>
-
-  <!-- ==============================================================
        ROSTER
        ============================================================== -->
   <section class="section dark" id="roster" data-section>
@@ -2978,12 +2921,6 @@ const CONFIG={
     buttons:[
       {text:"View Roster",href:"#roster",style:"light",icon:"live",newTab:false},
     ]
-  },
-  stats:[
-    {value:6,suffix:"+",label:"Team Leaders"},
-    {value:8,suffix:"",label:"Major factions"},
-    {value:42,suffix:"M",label:"Total views"},
-    {value:6,suffix:"",label:"Seasons"}
   ],
   roster:{
     eyebrow:"Meet the leaders",
@@ -3181,7 +3118,6 @@ const DOM={
   copyServer:$("copyServer"),
   serverLine:$("serverLine"),
   featureGrid:$("featureGrid"),
-  stats:$("stats"),
   filters:$("filters"),
   rosterGrid:$("rosterGrid"),
   rosterCount:$("rosterCount"),
@@ -3481,15 +3417,6 @@ function renderHero(){
   }else{
     DOM.serverLine.hidden=true;
   }
-}
-
-function renderStats(){
-  DOM.stats.innerHTML=CONFIG.stats.map((stat,index)=>`
-    <article class="stat reveal" style="--delay:${index*75}ms">
-      <strong><span class="counter" data-value="${Number(stat.value)||0}">0</span><span class="stat-suffix">${xml(stat.suffix||"")}</span></strong>
-      <span>${xml(stat.label)}</span>
-    </article>
-  `).join("");
 }
 
 let activeRosterFilter="All";
@@ -4133,7 +4060,6 @@ function initialize(){
   renderSite();
   renderNavigation();
   renderHero();
-  renderStats();
   renderRoster();
   renderFaq();
   renderCredits();
