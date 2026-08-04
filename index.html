@@ -3694,24 +3694,6 @@ function renderHero(){
   }
 }
 
-function renderAbout(){
-  const about=CONFIG.about;
-  text("aboutEyebrow",about.eyebrow);
-  text("aboutTitle",about.title);
-  text("aboutDescription",about.description);
-  html("aboutStamp",xml(about.stamp).replaceAll("\n","<br>"));
-  text("aboutVisualTitle",about.visualTitle);
-  text("aboutVisualCaption",about.visualCaption);
-  html("aboutLead",about.lead);
-  DOM.featureGrid.innerHTML=about.features.map((feature,index)=>`
-    <article class="feature-card reveal" style="--delay:${index*70}ms">
-      <div class="feature-number">${xml(feature.number)}</div>
-      <h3>${xml(feature.title)}</h3>
-      <p>${xml(feature.text)}</p>
-    </article>
-  `).join("");
-}
-
 function renderStats(){
   DOM.stats.innerHTML=CONFIG.stats.map((stat,index)=>`
     <article class="stat reveal" style="--delay:${index*75}ms">
@@ -3786,62 +3768,6 @@ function openMember(index){
     <a class="btn ${link.style||"ghost"}" href="${link.url||"#"}"${link.url&&link.url!=="#"?' target="_blank" rel="noopener"':""}>${xml(link.label)}</a>
   `).join("");
   openModal(DOM.memberModal);
-}
-
-function renderWatch(){
-  const watch=CONFIG.watch;
-  text("watchEyebrow",watch.eyebrow);
-  text("watchTitle",watch.title);
-  $("watchChannel").href=watch.channelUrl||"#";
-
-  const featured=watch.featured;
-  DOM.featuredVideo.dataset.youtube=featured.youtubeId||"";
-  DOM.featuredVideo.dataset.title=featured.title;
-  DOM.featuredVideo.innerHTML=`
-    <img src="${watchImage(featured)}" alt="${xml(featured.title)} thumbnail" loading="lazy">
-    <span class="play-button">${ICONS.play}</span>
-    <div class="video-feature-copy">
-      <div class="video-meta">${xml(featured.category)}</div>
-      <h3>${xml(featured.title)}</h3>
-    </div>
-  `;
-
-  DOM.videoList.innerHTML=watch.videos.map((video,index)=>`
-    <article class="video-card" role="button" tabindex="0" data-video-index="${index}" data-youtube="${xml(video.youtubeId||"")}" data-title="${xml(video.title)}">
-      <div class="video-thumb">
-        <img src="${watchImage(video)}" alt="${xml(video.title)} thumbnail" loading="lazy">
-        <span class="duration">${xml(video.duration)}</span>
-      </div>
-      <div class="video-card-copy">
-        <small>${xml(video.category)}</small>
-        <h3>${xml(video.title)}</h3>
-        <p>${xml(video.views)}</p>
-      </div>
-    </article>
-  `).join("");
-}
-
-function openVideo(youtubeId,title){
-  if(youtubeId){
-    DOM.videoFrame.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(youtubeId)}?autoplay=1&rel=0" title="${xml(title)}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;
-  }else{
-    DOM.videoFrame.innerHTML=`<div class="video-fallback"><div><strong>${xml(title)}</strong><span>Add a YouTube video ID in CONFIG.watch to play the real upload here.</span></div></div>`;
-  }
-  openModal(DOM.videoModal);
-}
-
-function renderTimeline(){
-  const timeline=CONFIG.timeline;
-  text("timelineEyebrow",timeline.eyebrow);
-  text("timelineTitle",timeline.title);
-  text("timelineDescription",timeline.description);
-  DOM.timelineList.innerHTML=timeline.events.map((event,index)=>`
-    <article class="timeline-item reveal" style="--delay:${index*65}ms">
-      <div class="timeline-node"></div>
-      <div class="timeline-date">${xml(event.date)}</div>
-      <div class="timeline-copy"><h3>${xml(event.title)}</h3><p>${xml(event.text)}</p></div>
-    </article>
-  `).join("");
 }
 
 
@@ -4418,12 +4344,8 @@ function initialize(){
   renderSite();
   renderNavigation();
   renderHero();
-  renderAbout();
   renderStats();
   renderRoster();
-  renderWatch();
-  renderTimeline();
-  renderGallery();
   renderFaq();
   renderCredits();
   renderFooter();
