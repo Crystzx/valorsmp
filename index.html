@@ -8,9 +8,6 @@
 <meta name="description" content="Valor SMP is a 3-month intensive event, where 6 teams of 6 players compete to win the season Teams earn money through playing events, raiding bases, and killing other teams.">
 <title>Valor SMP</title>
 <style>
-/* ================================================================
-   GLOBAL DESIGN TOKENS
-   ================================================================ */
 :root{
   --accent:#ee2118;
   --accent-rgb:238,33,24;
@@ -31,9 +28,6 @@
   --mono:"Courier New",monospace;
 }
 
-/* ================================================================
-   RESET
-   ================================================================ */
 *,*::before,*::after{
   box-sizing:border-box;
 }
@@ -94,9 +88,6 @@ ul,ol{
   background:linear-gradient(var(--accent),#74100d);
 }
 
-/* ================================================================
-   FIXED EFFECT LAYERS
-   ================================================================ */
 .noise{
   position:fixed;
   inset:0;
@@ -142,9 +133,6 @@ ul,ol{
   pointer-events:none;
 }
 
-/* ================================================================
-   LOADER
-   ================================================================ */
 .loader{
   position:fixed;
   inset:0;
@@ -243,9 +231,6 @@ ul,ol{
   to{transform:rotate(-360deg)}
 }
 
-/* ================================================================
-   TOASTS
-   ================================================================ */
 .toast-stack{
   position:fixed;
   z-index:700;
@@ -317,9 +302,6 @@ ul,ol{
   to{opacity:0;transform:translateX(24px) scale(.96)}
 }
 
-/* ================================================================
-   DESKTOP SIDEBAR
-   ================================================================ */
 .sidebar{
   position:fixed;
   z-index:120;
@@ -484,9 +466,6 @@ ul,ol{
   text-transform:uppercase;
 }
 
-/* ================================================================
-   MOBILE NAVIGATION
-   ================================================================ */
 .mobile-bar{
   position:fixed;
   z-index:130;
@@ -602,9 +581,6 @@ ul,ol{
   padding:0 26px 24px;
 }
 
-/* ================================================================
-   PAGE SHELL + COMMON SECTIONS
-   ================================================================ */
 .page{
   position:relative;
   z-index:3;
@@ -712,9 +688,6 @@ ul,ol{
   transform:none;
 }
 
-/* ================================================================
-   BUTTONS
-   ================================================================ */
 .btn{
   position:relative;
   min-height:52px;
@@ -787,9 +760,6 @@ ul,ol{
   70%{box-shadow:inset 0 0 0 3px rgba(255,255,255,.18),0 0 0 10px rgba(var(--accent-rgb),0)}
 }
 
-/* ================================================================
-   HERO
-   ================================================================ */
 .hero{
   position:relative;
   min-height:100svh;
@@ -1040,9 +1010,6 @@ ul,ol{
   50%{transform:translate(-50%,7px)}
 }
 
-/* ================================================================
-   STATS
-   ================================================================ */
 .stats{
   position:relative;
   z-index:5;
@@ -1085,9 +1052,6 @@ ul,ol{
   text-transform:uppercase;
 }
 
-/* ================================================================
-   ROSTER
-   ================================================================ */
 .roster-controls{
   display:flex;
   align-items:center;
@@ -1281,9 +1245,6 @@ ul,ol{
   display:block;
 }
 
-/* ================================================================
-   WATCH
-   ================================================================ */
 .watch-layout{
   display:grid;
   grid-template-columns:1.35fr .65fr;
@@ -1428,9 +1389,6 @@ ul,ol{
   font-size:9px;
 }
 
-/* ================================================================
-   FAQ + CREDITS + FOOTER
-   ================================================================ */
 .faq-layout{
   display:grid;
   grid-template-columns:.7fr 1.3fr;
@@ -1602,9 +1560,6 @@ ul,ol{
   text-transform:uppercase;
 }
 
-/* ================================================================
-   MODALS
-   ================================================================ */
 .modal{
   position:fixed;
   z-index:900;
@@ -1784,9 +1739,6 @@ ul,ol{
   font-size:12px;
 }
 
-/* ================================================================
-   RESPONSIVE RULES
-   ================================================================ */
 @media(max-width:1160px){
   .roster-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
   .watch-layout{grid-template-columns:1fr}
@@ -1858,14 +1810,6 @@ ul,ol{
   }
 }
 
-
-/* =================================================================
-   PHASE 2–4 EXPANSION
-   Gallery, premium footer, lightbox, ambient lighting, magnetic
-   interactions, motion controls, and extra responsive polish.
-   ================================================================= */
-
-/* ---------- cinematic ambient light system ---------- */
 .ambient-lights{
   position:fixed;
   inset:0;
@@ -1904,7 +1848,6 @@ ul,ol{
   transform:translate3d(calc(var(--ambient-x,0) * .25),calc(var(--ambient-y,0) * .25),0);
 }
 
-/* ---------- entrance wipe / page transition ---------- */
 .page-wipe{
   position:fixed;
   inset:0;
@@ -1925,7 +1868,6 @@ ul,ol{
   100%{transform:translate3d(115%,0,0) skewX(-8deg)}
 }
 
-/* ---------- richer glass / spotlight interactions ---------- */
 .spotlight-card{
   position:relative;
   isolation:isolate;
@@ -1944,7 +1886,6 @@ ul,ol{
 }
 .spotlight-card:hover::after{opacity:1}
 
-/* ---------- magnetic controls and ripple ---------- */
 .btn > span,
 .social > svg,
 .float-button > svg{
@@ -1967,9 +1908,6 @@ ul,ol{
   to{transform:translate(-50%,-50%) scale(24);opacity:0}
 }
 
-/* =================================================================
-   PHASE 2 — GALLERY
-   ================================================================= */
 .gallery-toolbar{
   display:flex;
   align-items:center;
@@ -2121,7 +2059,6 @@ ul,ol{
   letter-spacing:.18em;
 }
 
-/* ---------- gallery modal ---------- */
 .gallery-modal-panel{
   width:min(1220px,94vw)!important;
   max-height:92vh;
@@ -2209,9 +2146,6 @@ ul,ol{
 .gallery-arrow svg{width:19px;fill:currentColor}
 .gallery-arrow.prev svg{transform:rotate(180deg)}
 
-/* =================================================================
-   PHASE 2 — PREMIUM FOOTER
-   ================================================================= */
 .footer{
   position:relative;
   padding:0;
@@ -2346,9 +2280,6 @@ ul,ol{
 .footer-legal a{color:inherit;text-decoration:none}
 .footer-legal a:hover{color:#fff}
 
-/* =================================================================
-   PHASE 3 — FLOATING CONTROLS / FINAL POLISH
-   ================================================================= */
 .floating-controls{
   position:fixed;
   right:20px;
@@ -2433,7 +2364,6 @@ ul,ol{
 }
 .effects-off .motion-slash{transform:rotate(-45deg) scaleX(1)}
 
-/* ---------- richer section transitions ---------- */
 .section::after{
   content:"";
   position:absolute;
@@ -2448,7 +2378,6 @@ ul,ol{
 .reveal.blur-in{filter:blur(14px);transform:translateY(25px) scale(.985)}
 .reveal.blur-in.visible{filter:blur(0);transform:none}
 
-/* ---------- responsive expansion ---------- */
 @media(max-width:1120px){
   .gallery-grid{grid-template-columns:repeat(8,minmax(0,1fr))}
   .gallery-item{grid-column:span 4}
@@ -2503,9 +2432,6 @@ ul,ol{
 </div>
 
 
-<!-- ================================================================
-     LOADING SCREEN
-     ================================================================ -->
 <div class="loader" id="loader" role="status" aria-live="polite">
   <div class="loader__box">
     <div class="loader__mark">
@@ -2525,9 +2451,6 @@ ul,ol{
 
 <div class="toast-stack" id="toastStack" aria-live="polite"></div>
 
-<!-- ================================================================
-     DESKTOP SIDEBAR
-     ================================================================ -->
 <aside class="sidebar" aria-label="Primary navigation">
   <a class="sidebar__brand" href="#home" aria-label="Home">
     <span class="brand">
@@ -2539,9 +2462,6 @@ ul,ol{
   <div class="side-season" id="sideSeason">Season 06 / 2026</div>
 </aside>
 
-<!-- ================================================================
-     MOBILE NAVIGATION
-     ================================================================ -->
 <header class="mobile-bar">
   <a class="mobile-brand" href="#home">
     <span class="brand">
@@ -2559,10 +2479,8 @@ ul,ol{
 </div>
 
 <main class="page">
-  <!-- ==============================================================
-       HERO
-       ============================================================== -->
-  <section class="hero" id="home" data-section>
+
+   <section class="hero" id="home" data-section>
     <div class="hero-media" id="heroMedia">
       <div class="hero-fallback" id="heroFallback"></div>
       <img class="hero-img" id="heroImage" alt="" aria-hidden="true">
@@ -2590,14 +2508,8 @@ ul,ol{
     <a class="hero-scroll" href="#about" aria-label="Scroll down"></a>
   </section>
 
-  <!-- ==============================================================
-       STATS
-       ============================================================== -->
   <div class="stats" id="stats"></div>
 
-  <!-- ==============================================================
-       ROSTER
-       ============================================================== -->
   <section class="section dark" id="roster" data-section>
     <div class="watermark" aria-hidden="true">SMP</div>
     <div class="inner">
@@ -2617,9 +2529,6 @@ ul,ol{
     </div>
   </section>
 
-   <!-- ==============================================================
-       FAQ
-       ============================================================== -->
   <section class="section raised" id="faq" data-section>
     <div class="inner">
       <div class="faq-layout">
@@ -2634,9 +2543,6 @@ ul,ol{
     </div>
   </section>
 
-  <!-- ==============================================================
-       CREDITS
-       ============================================================== -->
   <section class="section dark" id="credits" data-section>
     <div class="inner">
       <div class="heading-row reveal">
@@ -2650,9 +2556,6 @@ ul,ol{
     </div>
   </section>
 
-  <!-- ==============================================================
-       PHASE 2 — PREMIUM FOOTER
-       ============================================================== -->
   <footer class="footer" id="footer">
     <div class="footer-main">
       <div class="footer-brand-large reveal blur-in">
@@ -2662,7 +2565,7 @@ ul,ol{
           </span>
           <span class="eyebrow" id="footerTagline">The home of greed.</span>
         </div>
-        <h2 id="footerName">Money SMP</h2>
+        <h2 id="footerName">Valor SMP</h2>
         <p id="footerDescription"></p>
         <div class="footer-status" id="footerStatus">Server online</div>
       </div>
@@ -2689,9 +2592,6 @@ ul,ol{
   </footer>
 </main>
 
-<!-- ================================================================
-     MEMBER MODAL
-     ================================================================ -->
 <div class="modal" id="memberModal" role="dialog" aria-modal="true" aria-labelledby="modalName">
   <div class="modal-panel">
     <button class="modal-close" type="button" data-close="memberModal" aria-label="Close player details">
@@ -2713,9 +2613,6 @@ ul,ol{
   </div>
 </div>
 
-<!-- ================================================================
-     VIDEO MODAL
-     ================================================================ -->
 <div class="modal" id="videoModal" role="dialog" aria-modal="true" aria-label="Video player">
   <div class="modal-panel">
     <button class="modal-close" type="button" data-close="videoModal" aria-label="Close video">
@@ -2728,9 +2625,6 @@ ul,ol{
 </div>
 
 
-<!-- ================================================================
-     PHASE 2 — GALLERY LIGHTBOX
-     ================================================================ -->
 <div class="modal" id="galleryModal" role="dialog" aria-modal="true" aria-labelledby="galleryModalTitle">
   <div class="modal-panel gallery-modal-panel">
     <button class="modal-close" type="button" data-close="galleryModal" aria-label="Close gallery image">
@@ -2754,9 +2648,6 @@ ul,ol{
   </div>
 </div>
 
-<!-- ================================================================
-     PHASE 3 — FLOATING PAGE CONTROLS
-     ================================================================ -->
 <div class="floating-controls" id="floatingControls">
   <button class="float-button" id="effectsToggle" type="button" aria-label="Toggle motion effects" aria-pressed="false">
     <span class="float-label">Motion effects</span>
@@ -2774,10 +2665,6 @@ ul,ol{
 <script>
 "use strict";
 
-/* ================================================================
-   EASY CONFIGURATION
-   Edit this object to turn the template into your own website.
-   ================================================================ */
 const CONFIG={
   site:{
     title:"Valor SMP — Season 1",
@@ -2934,9 +2821,6 @@ const CONFIG={
   }
 };
 
-/* ================================================================
-   SVG ICON LIBRARY
-   ================================================================ */
 const ICONS={
   home:`<svg viewBox="0 0 24 24"><path d="m12 3 9 8h-3v9h-5v-6h-2v6H6v-9H3l9-8Zm0 2.7L7.8 9.4V18H9v-6h6v6h1.2V9.4L12 5.7Z"/></svg>`,
   info:`<svg viewBox="0 0 24 24"><path d="M11 10h2v8h-2v-8Zm0-4h2v2h-2V6Zm1-4a10 10 0 1 1 0 20 10 10 0 0 1 0-20Zm0 2a8 8 0 1 0 0 16 8 8 0 0 0 0-16Z"/></svg>`,
@@ -2956,9 +2840,6 @@ const ICONS={
   live:`<span class="live-dot"></span>`
 };
 
-/* ================================================================
-   DOM REFERENCES
-   ================================================================ */
 const $=id=>document.getElementById(id);
 const DOM={
   loader:$("loader"),
@@ -3026,9 +2907,6 @@ const DOM={
   ambientLights:$("ambientLights")
 };
 
-/* ================================================================
-   SMALL HELPERS
-   ================================================================ */
 function text(id,value){
   const element=$(id);
   if(element&&value!==undefined&&value!==null) element.textContent=value;
@@ -3102,9 +2980,6 @@ async function copyText(value){
   }
 }
 
-/* ================================================================
-   GENERATED FALLBACK ART
-   ================================================================ */
 function characterArt(name,style="red"){
   const palettes={
     red:["#25080b","#ee2118","#ff6d43"],
@@ -3198,9 +3073,6 @@ function memberImage(member){
   return member.image||characterArt(member.name,member.artStyle);
 }
 
-/* ================================================================
-   THEME + CONTENT RENDERING
-   ================================================================ */
 function applyTheme(){
   const root=document.documentElement;
   root.style.setProperty("--accent",CONFIG.theme.accent);
@@ -3405,9 +3277,6 @@ function renderCredits(){
   `).join("");
 }
 
-/* ================================================================
-   INTERACTION BINDINGS
-   ================================================================ */
 function setMobileMenu(open){
   DOM.menuButton.classList.toggle("open",open);
   DOM.mobileDrawer.classList.toggle("open",open);
@@ -3489,9 +3358,6 @@ function bindEvents(){
   },{passive:true});
 }
 
-/* ================================================================
-   REVEALS + COUNTERS
-   ================================================================ */
 function animateCounter(element){
   if(element.dataset.animated==="true") return;
   element.dataset.animated="true";
@@ -3539,9 +3405,6 @@ function initReveals(){
   elements.forEach(element=>observer.observe(element));
 }
 
-/* ================================================================
-   SCROLL STATE + ACTIVE SECTION
-   ================================================================ */
 function initScrollSystems(){
   const sections=[...document.querySelectorAll("[data-section]")];
   const links=[...document.querySelectorAll(".side-link[data-target]")];
@@ -3570,9 +3433,6 @@ function initScrollSystems(){
   update();
 }
 
-/* ================================================================
-   CURSOR GLOW + PARALLAX + CARD TILT
-   ================================================================ */
 function initCursorGlow(){
   if(!CONFIG.effects.cursorGlow||window.matchMedia("(pointer:coarse)").matches){
     DOM.cursorGlow.remove();
@@ -3617,9 +3477,6 @@ function initCardTilt(){
 
 
 
-/* ================================================================
-   PHASE 3 — SPOTLIGHTS, MAGNETIC BUTTONS, RIPPLES, AMBIENCE
-   ================================================================ */
 function initSpotlights(){
   document.querySelectorAll(".spotlight-card,.member,.feature-card,.credit,.video-card").forEach(card=>{
     card.classList.add("spotlight-card");
@@ -3708,9 +3565,6 @@ function runPageWipe(){
 }
 
 
-/* ================================================================
-   AMBIENT PARTICLE CANVAS
-   ================================================================ */
 function initParticles(){
   if(!CONFIG.effects.particles){
     DOM.particles.remove();
@@ -3785,9 +3639,6 @@ function initParticles(){
   animationId=requestAnimationFrame(draw);
 }
 
-/* ================================================================
-   LOADING SEQUENCE
-   ================================================================ */
 function runLoader(){
   if(!CONFIG.loader.enabled){
     DOM.loader.classList.add("hide");
@@ -3812,9 +3663,6 @@ function runLoader(){
   requestAnimationFrame(frame);
 }
 
-/* ================================================================
-   APPLICATION STARTUP
-   ================================================================ */
 function initialize(){
   applyTheme();
   renderSite();
